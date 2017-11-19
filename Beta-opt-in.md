@@ -1,7 +1,7 @@
 To enable beta installers, simply:
 
-`touch /root/os-aenigma/beta`
+`touch /root/openspace42/aenigma/config/beta`
 
 To opt-out, simply:
 
-`rm /root/os-aenigma/beta`
+`rm /root/openspace42/aenigma/config/beta`
