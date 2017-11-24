@@ -2,7 +2,7 @@ No. For the record, [this](https://nikksno.io/enlightened-anarchy/) is what I th
 
 But since you're asking, let me dive down the rabbit hole:
 
-1] For starters, the swasticka has been used across innumerable cultures and religions for millenia [often as a holy symbol for luck, light, and energy], and I'm definitely not going to join apparently every other human being into forcing it into oblivion because a small group of people decided to use it as well for their own dirty business. [wiki](https://en.wikipedia.org/wiki/Swastika)
+1] For starters, the swasticka has been used across innumerable cultures and religions for millenia [often as a holy symbol for luck, light, and energy], and I'm definitely not going to join apparently every other human being into forcing it into oblivion because a small group of people decided to use it as well for their own dirty business. [[wiki](https://en.wikipedia.org/wiki/Swastika)]
 
 2] This is a reverse / left-handed / counter-clockwise swasticka, also known as a [sauwastika](https://en.wikipedia.org/wiki/Sauwastika), which is intentionally called this way to distinguish it from the Third Reich flag's one [not that I care to be explicit about my distance from those ideals since I don't give a fuck about other people's opinions about me, especially when they're superficial and instinctive].
 
