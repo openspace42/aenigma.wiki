@@ -1,0 +1,7 @@
+If - during an APT upgrade - [a standard, standalone `apt-get upgrade`, external to the aenigma script] ejabberd get updated as well, this means that a newer version of ejabberd was published in the `apt.jabber.at` repo [that aenigma uses when installing ejabberd], and therefore your system upgraded it as well along all of the other packages that had updates available.
+
+You will likely be asked if you want to keep the current, aenigma-customized config file, or rather install the default config file that the newer version ships with. **Always keep the locally installed config file** when prompted for a choice.
+
+If during such operation ejabberd fails when the unpacking of the new version occurs, this means that the newer version of ejabberd doesn't accept the existing config file as valid, and therefore fails. ejabberd has a tendency to deprecate options without notice and the latest versions always fail early if anything unexpected is found.
+
+If this happens, simply run the aenigma-upgrade script. APT operations will fail all the way up until the point where aenigma upgrades ejabberd, and things will be fixed automatically. Simply answer `yes` to continue every time APT operations fail to indicate you want to continue anyway.
