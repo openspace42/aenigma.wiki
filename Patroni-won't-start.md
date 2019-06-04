@@ -1,0 +1,1 @@
+patronictl -kc /etc/patroni.yml reinit aenigma postgresql-XX [change XX with number of aenigma node, 01 for primary, 02 for first secondary, 03 for second secondary, etc...]
