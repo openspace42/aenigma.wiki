@@ -1,6 +1,6 @@
 ## What is this about and who's affected
 
-It's about a delicate situation regarding all existing aenigma users currently running any version of aenigma on Ubuntu 18.04, *except* those users who have a beta version of v0.7.1 after [and *not* including] v0.7.1.beta.2. If you are in the latter situation, write me on the chatroom and I'll let you know what to do. Anyone else, follow these instructions.
+It's about a delicate situation regarding all existing aenigma users currently running any version of aenigma on Ubuntu 18.04, *except* those users who have a beta version of v0.7.1 after [and including] v0.7.1.beta.2. If you are in the latter situation, write me on the chatroom and I'll let you know what to do. Anyone else, follow these instructions.
 
 ## Overview of the situation
 
@@ -25,7 +25,7 @@ Nothing too bad actually, ejabberd will simply fail at any TLS session it starts
 
 ## Why the two-step process
 
-Theoretically, anyone already on v0.7.0 already has a purgeable ejabberd install as the database has already been moved to psql, but they still need to inhibit apt upgrades from their systems, so this is a unified guide for everyone expect those running a version more recent than v0.7.1-beta.2.
+Theoretically, anyone already on v0.7.0 already has a purgeable ejabberd install as the database has already been moved to psql, but they still need to inhibit apt upgrades from their systems, so this is a unified guide for everyone expect those running a version more recent than [or equal to] v0.7.1-beta.2.
 
 # How to fix this
 
@@ -61,7 +61,7 @@ Here's how.
 
 ## How to work your way out of this and upgrade beyond ;]
 
-Again, this affects *anyone* running *any version* of aenigma on Ubuntu 18.04 from v0.0.1 until v0.7.1-beta.2 included. Anyone running more recent versions write me on the chatroom.
+Again, this affects *anyone* running *any version* of aenigma on Ubuntu 18.04 from v0.0.1 until v0.7.1-beta.2 excluded. Anyone running more recent versions write me on the chatroom.
 
 Therefore [TL;DR] when you decide to upgrade your aenigma instance, follow these instructions, and write me on xmpp:aenigma@xc.aenigma.xyz before you do anything if you want so we can verify together that you're doing everything perfectly.
 
