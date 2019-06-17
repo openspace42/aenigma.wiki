@@ -59,9 +59,9 @@ However, if you perform any kind of re-installation, aenigma will trigger an apt
 
 Here's how.
 
-## How to work your way out of this and upgrade beyond this ;]
+## How to work your way out of this and upgrade beyond ;]
 
-Again, this affects *anyone* running *any version* of aenigma on Ubuntu 18.04.
+Again, this affects *anyone* running *any version* of aenigma on Ubuntu 18.04 from v0.0.1 until v0.7.1-beta.2 included. Anyone running more recent versions write me on the chatroom.
 
 Therefore [TL;DR] when you decide to upgrade your aenigma instance, follow these instructions, and write me on xmpp:aenigma@xc.aenigma.xyz before you do anything if you want so we can verify together that you're doing everything perfectly.
 
@@ -95,7 +95,7 @@ This:
         dna-apt_full_upgrade -e
 ```
 
-should become this:
+must become this:
 
 ```
 #        dna-apt_full_upgrade -e
@@ -115,3 +115,9 @@ You can follow through with the installer up until the end. If you have any issu
 ## Where do we go from here
 
 Wait for aenigma v0.7.1 stable to be released, when that is you will be able to upgrade to it with a simple `aenigma-upgrade` with no arguments of any kind, and that will actually purge ejabberd v18.12.1, now that, after following all of the above steps, your database will have been migrated to PostgreSQL and your system won't be upgrading any apt package since apt upgrades will be temporarily disabled in the v0.7.1 installer.
+
+## Conclusion
+
+Thanks for being an aenigma user, and for your time reading this guide.
+
+Nz
