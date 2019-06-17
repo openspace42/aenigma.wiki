@@ -1,6 +1,6 @@
 ## What is this about and who's affected
 
-It's about a delicate situation regarding all existing aenigma users currently running any version of aenigma on Ubuntu 18.04.
+It's about a delicate situation regarding all existing aenigma users currently running any version of aenigma on Ubuntu 18.04, *except* those users who have a beta version of v0.7.1 after [and *not* including] v0.7.1.beta.2. If you are in the latter situation, write me on the chatroom and I'll let you know what to do. Anyone else, follow these instructions.
 
 ## Overview of the situation
 
@@ -15,11 +15,23 @@ Ubuntu recently release openssl v1.1.1, which breaks TLS in ejabberd 18.12.1, th
 
 The decision was made to switch to a deb-package ejabberd install rather than one using the unofficial jabber.at APT repository. This will also ensure new ejabberd will always make their way faster onto your system, provided you re-run the aenigma installer to upgrade, something you should be doing every so often anyway. This was probably the best way to do things anyway the entire time, so it's good that we're doing this now rather than later anyway.
 
-## How to fix this
+## How it bypasses the issue
+
+We were very lucky that this issue came after the introduction of v0.7.0, which exports the built-in ejabberd database "mnesia" to PostgreSQL, therefore allowing us to purge APT-based ejabberd and install DEB-based ejabberd without any loss of data. We could have fixed this even if it had happened earlier, but this is a much better time for it to happen.
+
+## What happens if you don't follow this
+
+Nothing too bad actually, ejabberd will simply fail at any TLS session it starts, and both clients and other servers will see it as offline. No data will be lost, but with a little extra effort you can migrate your way seamlessly beyond this issue.
+
+## Why the two-step process
+
+Theoretically, anyone already on v0.7.0 already has a purgeable ejabberd install as the database has already been moved to psql, but they still need to inhibit apt upgrades from their systems, so this is a unified guide for everyone expect those running a version more recent than v0.7.1-beta.2.
+
+# How to fix this
 
 I will guide you into a custom, two-step upgrade process to circumnavigate this situation with no downtime at all on your systems [hopefully].
 
-## ejabberd uploads note
+## ejabberd uploads loss note
 
 v0.7.1 switches to nginx-habdled xmpp uploads, so you will lose all previously uploaded files. There is a way to save them and even to migrate them to your v0.7.1 instance, but it's outside the scope of this guide. If you absolutely need to keep them, write me on the chatroom and we'll do this together on a shared ssh session. This would have happened anyway when upgrading to v0.7.1 regardless of the openssl situation.
 
@@ -90,3 +102,16 @@ should become this:
 ```
 
 Now press ^-x [`control` + `x`] to save and answer yes at the filename prompt.
+
+We can now proceed with the full upgrade to v0.7.1-beta.2, which introduces nginx-handled xmpp uploads already, but still retains the old APT-repo-based ejabberd v18.12.1. However, thanks to the changes you've just made following the steps above, your system will *not* upgrade any system package and therefore it'll stay on openssl v1.1.0g, therefore *not* breaking TLS on ejabberd. After all of this is done, I'll show you how to upgrade to aenigma v0.7.1 stable in a second phase.
+
+```
+cd
+bash aenigma/setup -dl -pl ### Note the "-dl -pl" arguments, these are essential.
+```
+
+You can follow through with the installer up until the end. If you have any issues just write me on the chatroom.
+
+## Where do we go from here
+
+Wait for aenigma v0.7.1 stable to be released, when that is you will be able to upgrade to it with a simple `aenigma-upgrade` with no arguments of any kind, and that will actually purge ejabberd v18.12.1, now that, after following all of the above steps, your database will have been migrated to PostgreSQL
