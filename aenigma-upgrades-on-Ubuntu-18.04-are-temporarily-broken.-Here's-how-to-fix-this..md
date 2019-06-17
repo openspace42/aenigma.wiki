@@ -1,6 +1,18 @@
 ## What is this about and who's affected
 
-It's about a delicate situation regarding existing aenigma users currently running any version *prior and NOT including* to v0.7.0. If you're on v0.7.0-beta, this affects you as well in the exact same way. However, if you're on v0.7.0 stable, skip the entire article and wait until v0.7.1 stable release, after which you'll be able to upgrade normally with `aenigma-upgrade`, until then don't do anything.
+It's about a delicate situation regarding all existing aenigma users currently running any version on Ubuntu 18.04.
+
+## Overview of the situation
+
+Daily server functionality is unaffected. The issue affects **apt upgrades / dist-upgrades** *and* **aenigma re-installs/upgrades**: if you perform an APT upgrade or re-run the aenigma installer in any form without following this custom procedure you *will* render your instance temporarily unusable, with no loss of data however.
+
+## Why this happened
+
+Ubuntu recently release openssl v1.1.1, which breaks TLS in ejabberd 18.12.1, the version currently installed by anyone using aenigma until today.
+
+## How to fix this
+
+Read through the background section if you'd like and then follow the simpe guide below to seamlessly bypass this catch-22 situation.
 
 ## Background:
 
@@ -20,9 +32,9 @@ aenigma v0.7.1, when ready, will bring deb-based ejabberd v19.05 and nginx-handl
 However, if you perform any kind of re-installation, aenigma will trigger an apt upgrade and your system will install openssl v1.1.1, therefore breaking ejabberd until you upgrade to aenigma v0.7.1.
 ```
 
-## How to work your way out of this and upgrade to the other side ;]
+## How to work your way out of this and upgrade beyond this ;]
 
-Again, this affects *anyone* running *any version* of aenigma **except v0.7.0 stable**. If you're running v0.7.0 stable, don't do anything for now.
+Again, this affects *anyone* running *any version* of aenigma on Ubuntu 18.04.
 
 Therefore [TL;DR] when you decide to upgrade your aenigma instance, follow these instructions, and write me on xmpp:aenigma@xc.aenigma.xyz before you do anything if you want so we can verify together that you're doing everything perfectly.
 
@@ -41,4 +53,25 @@ When prompted:
 2. press to continue if you are warned about an incomplete installation
 3. run one last backup before continuing when prompted
 
-After you see the aenigma logo splash screen, when you're asked 
+After you see the aenigma logo splash screen, when you're asked whether this installation is for a single node or a cluster, exit the installer with "^-c" [`control` + `c`].
+
+```
+cd
+nano +4863 ~/aenigma/functions
+```
+
+In the text editor that opens, comment out the line you're automatically taken to [4863]:
+
+This:
+
+```
+        dna-apt_full_upgrade -e
+```
+
+should become this:
+
+```
+#        dna-apt_full_upgrade -e
+```
+
+Now press ^-x [`control` + `x`] to save and answer yes at the filename prompt.
