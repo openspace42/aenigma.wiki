@@ -114,4 +114,4 @@ You can follow through with the installer up until the end. If you have any issu
 
 ## Where do we go from here
 
-Wait for aenigma v0.7.1 stable to be released, when that is you will be able to upgrade to it with a simple `aenigma-upgrade` with no arguments of any kind, and that will actually purge ejabberd v18.12.1, now that, after following all of the above steps, your database will have been migrated to PostgreSQL
+Wait for aenigma v0.7.1 stable to be released, when that is you will be able to upgrade to it with a simple `aenigma-upgrade` with no arguments of any kind, and that will actually purge ejabberd v18.12.1, now that, after following all of the above steps, your database will have been migrated to PostgreSQL and your system won't be upgrading any apt package since apt upgrades will be temporarily disabled in the v0.7.1 installer.
