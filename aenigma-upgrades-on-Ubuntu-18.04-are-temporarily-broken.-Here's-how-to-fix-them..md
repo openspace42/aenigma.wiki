@@ -1,20 +1,31 @@
 ## What is this about and who's affected
 
-It's about a delicate situation regarding all existing aenigma users currently running any version on Ubuntu 18.04.
+It's about a delicate situation regarding all existing aenigma users currently running any version of aenigma on Ubuntu 18.04.
 
 ## Overview of the situation
 
-Daily server functionality is unaffected. The issue affects **apt upgrades / dist-upgrades** *and* **aenigma re-installs/upgrades**: if you perform an APT upgrade or re-run the aenigma installer in any form without following this custom procedure you *will* render your instance temporarily unusable, with no loss of data however.
+Daily server functionality is unaffected.
+The issue affects **apt upgrades / dist-upgrades** *and* **aenigma re-installs/upgrades**: if you perform an APT upgrade or re-run the aenigma installer in any form without following this custom procedure you *will* render your instance temporarily unusable, with no loss of data however.
 
 ## Why this happened
 
 Ubuntu recently release openssl v1.1.1, which breaks TLS in ejabberd 18.12.1, the version currently installed by anyone using aenigma until today.
 
+## What the fix consists of
+
+The decision was made to switch to a deb-package ejabberd install rather than one using the unofficial jabber.at APT repository. This will also ensure new ejabberd will always make their way faster onto your system, provided you re-run the aenigma installer to upgrade, something you should be doing every so often anyway. This was probably the best way to do things anyway the entire time, so it's good that we're doing this now rather than later anyway.
+
 ## How to fix this
 
-Read through the background section if you'd like and then follow the simpe guide below to seamlessly bypass this catch-22 situation.
+I will guide you into a custom, two-step upgrade process to circumnavigate this situation with no downtime at all on your systems [hopefully].
+
+## ejabberd uploads note
+
+v0.7.1 switches to nginx-habdled xmpp uploads, so you will lose all previously uploaded files. There is a way to save them and even to migrate them to your v0.7.1 instance, but it's outside the scope of this guide. If you absolutely need to keep them, write me on the chatroom and we'll do this together on a shared ssh session. This would have happened anyway when upgrading to v0.7.1 regardless of the openssl situation.
 
 ## Background:
+
+Read through the background section if you'd like and then follow the simple guide below to seamlessly bypass this catch-22 situation.
 
 On 12/jun/2019, shortly after the v0.7.0 stable release, and on the verge of the v0.7.1 stable release, but just before it was ready, this happened:
 
@@ -31,6 +42,10 @@ aenigma v0.7.1, when ready, will bring deb-based ejabberd v19.05 and nginx-handl
 
 However, if you perform any kind of re-installation, aenigma will trigger an apt upgrade and your system will install openssl v1.1.1, therefore breaking ejabberd until you upgrade to aenigma v0.7.1.
 ```
+
+## Let's do this
+
+Here's how.
 
 ## How to work your way out of this and upgrade beyond this ;]
 
